@@ -1,9 +1,9 @@
 local dap = require("dap")
-
+local python = vim.fn.getcwd() .. "/.venv/bin/python"
 
 dap.adapters.python = {
     type = 'executable',
-    command = 'python3',
+    command = python,
     args = { '-m', 'debugpy.adapter' }
 }
 
@@ -14,7 +14,7 @@ dap.configurations.python = {
         name = "Launch file",
         program = "${file}",
         pythonPath = function()
-            return '/home/linuxbrew/.linuxbrew/bin/python3'
+            return python
         end,
     }
 }
